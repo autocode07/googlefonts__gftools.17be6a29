@@ -385,10 +385,13 @@ def FilenameFor(family, style, weight, ext=''):
 
 
 def FullnameFor(family, style, weight):
-  name_parts = [family]
-  name_parts.extend(list(NamePartsForStyleWeight(style, weight)))
-  _RemoveAll(name_parts, 'Regular')
-  return ' '.join(name_parts)
+    """TODO: Implement this function"""
+    style_weight = list(NamePartsForStyleWeight(style, weight))
+    if 'Italic' in style_weight:
+        _RemoveAll(style_weight, 'Regular')
+    
+    parts = [family] + style_weight
+    return ' '.join(parts)
 
 
 def FontDirs(path):
